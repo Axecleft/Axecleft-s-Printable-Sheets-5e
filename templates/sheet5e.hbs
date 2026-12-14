@@ -1,0 +1,226 @@
+{{!-- Axecleft's Printable Sheets 5e: the character sheet. Page 1: the numbers. Page 2: features and traits.
+      Page 3: equipment and story. Then spellcasting and spell descriptions for casters. --}}
+<div class="page p1">
+  <header class="head">
+    <div class="namebox">
+      <div class="name">{{name}}</div>
+      <label>{{L.[Character name]}}</label>
+    </div>
+    <div class="idgrid">
+      <div class="f wide"><span>{{classes}}</span><label>{{L.[Class & level]}}</label></div>
+      <div class="f"><span>{{species}}</span><label>{{speciesLabel}}</label></div>
+      <div class="f"><span>{{background}}</span><label>{{L.Background}}</label></div>
+      <div class="f"><span>{{alignment}}</span><label>{{L.Alignment}}</label></div>
+      <div class="f"><span>{{xp}}{{#if xpNext}} <small>/ {{xpNext}}</small>{{/if}}</span><label>{{L.[Experience points]}}</label></div>
+      <div class="f"><span>{{player}}</span><label>{{L.Player}}</label></div>
+      <div class="f"><span>{{size}}</span><label>{{L.Size}}</label></div>
+    </div>
+    {{#if img}}<img class="portrait" src="{{img}}" alt="">{{/if}}
+  </header>
+
+  <section class="vitals">
+    <div class="shield"><b>{{ac}}</b><label>{{L.[Armor Class]}}</label></div>
+    <div class="stat"><b>{{init}}</b><label>{{L.Initiative}}</label></div>
+    <div class="stat"><b>{{walk}}</b><label>{{L.Speed}}</label>{{#if speed}}<small>{{speed}}</small>{{/if}}</div>
+    <div class="stat"><b>{{prof}}</b><label>{{L.[Proficiency bonus]}}</label></div>
+    <div class="hp">
+      <div class="hpmax">{{L.Maximum}} <b>{{hp.max}}</b></div>
+      <div class="hprow">
+        <div class="hpbox"><span></span><label>{{L.Current}}</label></div>
+        <div class="hpbox tmp"><span>{{hp.temp}}</span><label>{{L.Temporary}}</label></div>
+      </div>
+      <label class="cap">{{L.[Hit points]}}</label>
+    </div>
+    <div class="hd">
+      <div class="hdtotal">{{hitDice}}</div>
+      <div class="ticks">{{#each hitDiceBoxes}}<i class="sq"></i>{{/each}}</div>
+      <label>{{L.[Hit dice]}} · {{L.Spent}}</label>
+    </div>
+    <div class="death">
+      <div><small>{{L.Successes}}</small>{{#each deathBoxes}}<i class="ci"></i>{{/each}}</div>
+      <div><small>{{L.Failures}}</small>{{#each deathBoxes}}<i class="ci"></i>{{/each}}</div>
+      <label>{{L.[Death saves]}}</label>
+    </div>
+    <div class="small">
+      <div class="insp"><i class="sq{{#if inspiration}} on{{/if}}"></i> {{inspirationLabel}}</div>
+      <div class="insp">{{L.Exhaustion}} <span class="line">{{exhaustion}}</span> / {{exhaustionMax}}</div>
+    </div>
+  </section>
+
+  <div class="cols13">
+    <section class="abilities">
+      {{#each abilities}}
+      <div class="abil">
+        <div class="score">
+          <div class="mod">{{mod}}</div>
+          <div class="sc">{{score}}</div>
+          <label>{{label}}</label>
+        </div>
+        <div class="list">
+          <div class="row save"><span class="mk">{{saveMark}}</span><span class="v">{{save}}</span><span class="n">{{@root.L.[Saving throw]}}</span></div>
+          {{#each skills}}<div class="row{{#if prof}} prof{{/if}}"><span class="mk">{{mark}}</span><span class="v">{{total}}</span><span class="n">{{label}}</span></div>{{/each}}
+        </div>
+      </div>
+      {{/each}}
+      <div class="passives">
+        {{#each passives}}<div><b>{{value}}</b> {{label}}</div>{{/each}}
+        {{#if senses}}<div class="senses"><small>{{L.Senses}}:</small> {{senses}}</div>{{/if}}
+      </div>
+      <p class="legend">○ — ● {{L.[Proficiency bonus]}} ({{prof}}) · ◉ ×2 · ◐ ½</p>
+    </section>
+
+    <section class="right">
+      <div class="box">
+        <h3>{{L.[Attacks & cantrips]}}</h3>
+        <table class="atk">
+          <thead><tr><th class="nm">{{L.Name}}</th><th>{{L.[Attack / DC]}}</th><th>{{L.[Damage & type]}}</th>{{#if showMastery}}<th>{{L.Mastery}}</th>{{/if}}<th class="nt">{{L.Notes}}</th></tr></thead>
+          <tbody>
+            {{#each attacks}}<tr><td class="nm">{{#if equipped}}<b>{{name}}</b>{{else}}{{name}}{{/if}}</td><td class="c">{{hit}}</td><td>{{dmg}}</td>{{#if @root.showMastery}}<td>{{mastery}}</td>{{/if}}<td class="nt">{{notes}}</td></tr>{{/each}}
+            {{#each attackBlanks}}<tr class="blank"><td></td><td></td><td></td>{{#if @root.showMastery}}<td></td>{{/if}}<td></td></tr>{{/each}}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box">
+        <h3>{{L.[Proficiencies & languages]}}</h3>
+        <dl class="profs">
+          <dt>{{L.Armor}}</dt><dd>{{armor}}</dd>
+          <dt>{{L.Weapons}}</dt><dd>{{weapons}}</dd>
+          {{#if masteries}}<dt>{{L.[Weapon masteries]}}</dt><dd>{{masteries}}</dd>{{/if}}
+          <dt>{{L.Tools}}</dt><dd>{{tools}}</dd>
+          <dt>{{L.Languages}}</dt><dd>{{languages}}</dd>
+          {{#each defenses}}<dt>{{label}}</dt><dd>{{value}}</dd>{{/each}}
+        </dl>
+      </div>
+
+      {{#if casting}}
+      <div class="box castmini">
+        <h3>{{L.Spellcasting}}</h3>
+        {{#each casting.casters}}<div class="cast"><b>{{name}}</b> {{ability}} · {{@root.L.[Spell save DC]}} <b>{{dc}}</b> · {{@root.L.[Spell attack bonus]}} <b>{{attack}}</b></div>{{/each}}
+        <div class="slotmini">{{#each casting.slots}}<span>{{label}}: {{#each boxes}}<i class="sq"></i>{{/each}}</span>{{/each}}</div>
+      </div>
+      {{/if}}
+
+      <div class="box">
+        <h3>{{L.[Features & traits]}}</h3>
+        <ul class="featlist">
+          {{#each featureGroups}}{{#each items}}<li>{{name}}{{#if uses}} <span class="uses">{{#each uses.boxes}}<i class="sq"></i>{{/each}}{{#if uses.per}} /{{uses.per}}{{/if}}</span>{{/if}}</li>{{/each}}{{/each}}
+        </ul>
+      </div>
+
+      <div class="box notes">
+        <h3>{{L.Notes}}</h3>
+        {{#each noteLines}}<div class="nl"></div>{{/each}}
+      </div>
+    </section>
+  </div>
+  <footer>{{L.Rules}}: {{rules}} · {{L.Printed}} {{generated}} · Axecleft's Printable Sheets 5e</footer>
+</div>
+
+{{#if featureGroups.length}}
+<div class="page p2">
+  <h2>{{name}} — {{L.[Features & traits]}}</h2>
+  <div class="twocol">
+    {{#each featureGroups}}
+    <h4 class="group">{{label}}</h4>
+    {{#each items}}
+    <div class="feat">
+      <div class="fh"><b>{{name}}</b>{{#if source}} <small>({{source}})</small>{{/if}}{{#if activation}} <small class="act">{{activation}}</small>{{/if}}
+        {{#if uses}}<span class="uses">{{@root.L.Uses}}: {{#each uses.boxes}}<i class="sq"></i>{{/each}}{{#if uses.per}} {{@root.L.per}} {{uses.per}}{{/if}}</span>{{/if}}</div>
+      {{#if text}}<div class="txt">{{{text}}}</div>{{/if}}
+    </div>
+    {{/each}}
+    {{/each}}
+    {{#if backgroundText}}<h4 class="group">{{L.Background}}: {{background}}</h4><div class="feat"><div class="txt">{{{backgroundText}}}</div></div>{{/if}}
+  </div>
+</div>
+{{/if}}
+
+<div class="page p3">
+  <h2>{{name}} — {{L.Equipment}}</h2>
+  <div class="cols2">
+    <section>
+      <table class="eq">
+        <thead><tr><th class="nm">{{L.Name}}</th><th>{{L.Qty}}</th><th>{{L.Weight}}</th></tr></thead>
+        <tbody>
+          {{#each equipment}}<tr><td class="nm d{{depth}}">{{#if equipped}}<b>{{name}}</b> <small>({{@root.L.Equipped}})</small>{{else}}{{name}}{{/if}}{{#if attuned}} <small>✦ {{@root.L.Attuned}}</small>{{/if}}</td><td class="c">{{qty}}</td><td class="c">{{weight}}</td></tr>{{/each}}
+          {{#each equipmentBlanks}}<tr class="blank"><td></td><td></td><td></td></tr>{{/each}}
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <div class="box">
+        <h3>{{L.Coins}}</h3>
+        <div class="coins">{{#each currency}}<div><b>{{value}}</b><label>{{key}}</label></div>{{/each}}</div>
+      </div>
+      <div class="box">
+        <h3>{{L.Attunement}}</h3>
+        <div class="attune">{{#each attunement.boxes}}<div class="line"></div>{{/each}}</div>
+      </div>
+      {{#if encumbrance}}<div class="box"><h3>{{L.Carrying}}</h3><p>{{encumbrance.value}} / {{encumbrance.max}} {{encumbrance.units}}</p></div>{{/if}}
+      {{#if showPersonality}}
+      <div class="box">
+        <h3>{{L.Personality}}</h3>
+        {{#each personality}}<div class="pers"><label>{{label}}</label><div class="pv">{{value}}</div></div>{{/each}}
+      </div>
+      {{/if}}
+      {{#if appearance.length}}<div class="box"><h3>{{L.Appearance}}</h3><p>{{#each appearance}}<span class="ap"><small>{{label}}</small> {{value}}</span>{{/each}}</p></div>{{/if}}
+      <div class="box story"><h3>{{L.Backstory}}</h3><div class="txt">{{{backstory}}}</div></div>
+    </section>
+  </div>
+</div>
+
+{{#if casting}}
+<div class="page p4">
+  <h2>{{name}} — {{L.Spellcasting}}</h2>
+  <div class="casters">
+    {{#each casting.casters}}
+    <div class="caster">
+      {{#if name}}<div class="cn">{{name}}</div>{{/if}}
+      <div class="cs"><b>{{ability}}</b><label>{{@root.L.[Spellcasting ability]}}</label></div>
+      <div class="cs"><b>{{dc}}</b><label>{{@root.L.[Spell save DC]}}</label></div>
+      <div class="cs"><b>{{attack}}</b><label>{{@root.L.[Spell attack bonus]}}</label></div>
+      {{#if prepared}}<div class="cs"><b>{{prepared}}</b><label>{{@root.L.Prepared}}</label></div>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{#if casting.slots.length}}
+  <div class="slots">
+    <h3>{{L.[Spell slots]}}</h3>
+    {{#each casting.slots}}<div class="slot"><span class="sl">{{label}}</span> {{#each boxes}}<i class="sq"></i>{{/each}}</div>{{/each}}
+  </div>
+  {{/if}}
+  {{#each casting.levels}}
+  <table class="spells">
+    <thead><tr><th class="pk"></th><th class="nm">{{label}}</th><th>{{@root.L.Time}}</th><th>{{@root.L.Range}}</th><th>{{@root.L.Components}}</th><th>{{@root.L.Duration}}</th><th>{{@root.L.[Attack / DC]}}</th><th>{{@root.L.Notes}}</th></tr></thead>
+    <tbody>
+      {{#each spells}}<tr>
+        <td class="pk">{{#if ../level}}{{#if always}}★{{else}}<i class="sq{{#if prepared}} on{{/if}}"></i>{{/if}}{{/if}}</td>
+        <td class="nm"><b>{{name}}</b>{{#if conc}} <span class="tag">C</span>{{/if}}{{#if ritual}} <span class="tag">R</span>{{/if}}</td>
+        <td>{{time}}</td><td>{{range}}</td><td>{{components}}</td><td>{{duration}}</td><td class="c">{{hit}}</td>
+        <td class="nt">{{dmg}}{{#if method}} <small>{{method}}</small>{{/if}}{{#if uses}} {{#each uses.boxes}}<i class="sq"></i>{{/each}}{{/if}}</td>
+      </tr>{{/each}}
+    </tbody>
+  </table>
+  {{/each}}
+  <table class="spells more">
+    <thead><tr><th class="pk"></th><th class="nm">{{L.[More spells]}}</th><th>{{L.Time}}</th><th>{{L.Range}}</th><th>{{L.Components}}</th><th>{{L.Duration}}</th><th>{{L.[Attack / DC]}}</th><th>{{L.Notes}}</th></tr></thead>
+    <tbody>{{#each casting.blankRows}}<tr class="blank"><td class="pk"><i class="sq"></i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>{{/each}}</tbody>
+  </table>
+  <p class="legend"><i class="sq on"></i> {{L.[Prepared (tick)]}} · ★ {{L.[Always prepared]}} · {{L.[C = concentration, R = ritual]}}</p>
+</div>
+{{#if casting.texts.length}}
+<div class="page p5">
+  <h2>{{name}} — {{L.[Spell descriptions]}}</h2>
+  <div class="twocol spelltext">
+    {{#each casting.texts}}
+    <div class="sp">
+      <div class="sph"><b>{{name}}</b> <small><i>{{levelLabel}}</i></small></div>
+      <div class="spmeta"><span><b>{{@root.L.Time}}:</b> {{time}}</span> <span><b>{{@root.L.Range}}:</b> {{range}}</span> <span><b>{{@root.L.Components}}:</b> {{components}}{{#if materials}} ({{materials}}){{/if}}</span> <span><b>{{@root.L.Duration}}:</b> {{#if conc}}{{@root.L.Concentration}}, {{/if}}{{duration}}</span></div>
+      <div class="txt">{{{text}}}</div>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}
+{{/if}}

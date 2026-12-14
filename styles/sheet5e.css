@@ -1,0 +1,142 @@
+/* Axecleft's Printable Sheets 5e: black-and-white friendly, Letter or A4 (the printer decides). */
+@page { margin: 0.35in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: #000; }
+body { font: 8pt/1.2 "Segoe UI", Arial, Helvetica, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 100%; max-width: 7.8in; margin: 0 auto; break-after: page; page-break-after: always; position: relative; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { body { background: #777; } .page { background: #fff; padding: 0.35in; margin: 14px auto; max-width: 8.5in; min-height: 11in; box-shadow: 0 0 8px #000; } }
+
+label { display: block; font-size: 5.6pt; text-transform: uppercase; letter-spacing: .3px; color: #222; text-align: center; }
+h2 { font: bold 13pt Georgia, "Times New Roman", serif; margin: 0 0 6px; border-bottom: 2px solid #000; padding-bottom: 2px; }
+h3 { font: bold 7pt Arial, sans-serif; text-transform: uppercase; letter-spacing: .6px; margin: 0 0 3px; background: #000; color: #fff; padding: 1px 5px; border-radius: 2px; }
+h4.group { font: bold 9pt Georgia, serif; border-bottom: 1px solid #000; margin: 6px 0 3px; break-after: avoid; }
+small { font-size: 6.5pt; }
+.box { border: 1.3px solid #000; border-radius: 5px; padding: 4px 5px; margin-bottom: 6px; break-inside: avoid; }
+.sq { display: inline-block; width: 8px; height: 8px; border: 1px solid #000; margin: 0 1px; vertical-align: -1px; }
+.sq.on { background: #000; }
+.ci { display: inline-block; width: 9px; height: 9px; border: 1px solid #000; border-radius: 50%; margin: 0 1px; vertical-align: -1px; }
+.line { display: inline-block; min-width: 24px; border-bottom: 1px solid #000; text-align: center; }
+.legend { font-size: 6pt; color: #333; margin: 3px 0 0; }
+footer { margin-top: 4px; text-align: center; font-size: 5.5pt; color: #555; }
+
+/* ---------- header ---------- */
+.head { display: flex; gap: 8px; align-items: stretch; border-bottom: 3px double #000; padding-bottom: 4px; margin-bottom: 6px; }
+.namebox { flex: 0 0 2.1in; display: flex; flex-direction: column; justify-content: flex-end; }
+.namebox .name { font: bold 17pt Georgia, serif; line-height: 1.05; border-bottom: 1px solid #000; }
+.namebox label { text-align: left; }
+.idgrid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 8px; }
+.f span { display: block; border-bottom: 1px solid #000; min-height: 13px; font-size: 8.5pt; padding-left: 2px; }
+.f label { text-align: left; }
+.f.wide { grid-column: span 3; }
+.f.wide span { font-weight: bold; font-size: 9.5pt; }
+.portrait { width: 0.85in; height: 0.85in; object-fit: cover; border: 1px solid #000; border-radius: 4px; }
+
+/* ---------- vitals row ---------- */
+.vitals { display: flex; gap: 6px; align-items: stretch; margin-bottom: 6px; }
+.vitals > div { border: 1.3px solid #000; border-radius: 6px; padding: 3px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.vitals b { font-size: 15pt; line-height: 1; }
+.vitals .stat small { font-size: 5.5pt; text-align: center; }
+.shield { width: 0.62in; border-radius: 6px 6px 50% 50% !important; border-width: 2px !important; }
+.stat { width: 0.62in; }
+.hp { flex: 1.6; }
+.hp .hpmax { font-size: 6.5pt; text-transform: uppercase; align-self: flex-start; }
+.hp .hpmax b { font-size: 10pt; }
+.hprow { display: flex; gap: 4px; width: 100%; margin-top: 2px; }
+.hpbox { flex: 2; }
+.hpbox.tmp { flex: 1; }
+.hpbox span { display: block; height: 22px; border: 1px solid #000; border-radius: 3px; text-align: center; font-size: 10pt; }
+.hp .cap { font-weight: bold; }
+.hd { flex: 1; }
+.hd .hdtotal { font-size: 10pt; font-weight: bold; }
+.hd .ticks { text-align: center; max-width: 1.2in; }
+.death { flex: 0.9; }
+.death div { font-size: 6pt; white-space: nowrap; }
+.death small { display: inline-block; width: 44px; text-transform: uppercase; font-size: 5.5pt; }
+.small { flex: 1; align-items: flex-start !important; gap: 4px; }
+.insp { font-size: 7pt; }
+
+/* ---------- abilities and skills ---------- */
+.cols13 { display: grid; grid-template-columns: 2.35in 1fr; gap: 8px; }
+.abil { display: flex; gap: 4px; border: 1.3px solid #000; border-radius: 6px; padding: 3px; margin-bottom: 4px; break-inside: avoid; }
+.score { flex: 0 0 0.62in; text-align: center; border-right: 1px solid #000; padding-right: 3px; display: flex; flex-direction: column; justify-content: center; }
+.score .mod { font-size: 16pt; font-weight: bold; line-height: 1; }
+.score .sc { display: inline-block; margin: 2px auto; border: 1px solid #000; border-radius: 10px; padding: 0 6px; font-size: 8.5pt; }
+.score label { font-weight: bold; font-size: 6pt; }
+.list { flex: 1; }
+.row { display: flex; gap: 3px; align-items: baseline; font-size: 7.5pt; line-height: 1.3; }
+.row .mk { width: 9px; font-size: 7pt; }
+.row .v { width: 20px; text-align: right; font-weight: bold; }
+.row.save { border-bottom: 1px dotted #000; margin-bottom: 1px; font-style: italic; }
+.row.prof .n { font-weight: bold; }
+.passives { border: 1.3px solid #000; border-radius: 6px; padding: 3px 5px; font-size: 7.5pt; }
+.passives b { display: inline-block; min-width: 18px; text-align: center; border: 1px solid #000; border-radius: 3px; margin: 1px 3px 1px 0; }
+.senses { margin-top: 2px; }
+
+/* ---------- attacks, proficiencies ---------- */
+table { border-collapse: collapse; width: 100%; }
+th { font-size: 5.8pt; text-transform: uppercase; text-align: center; border-bottom: 1px solid #000; padding: 1px 2px; font-weight: bold; }
+td { border-bottom: 1px solid #999; padding: 1.5px 3px; font-size: 7.5pt; vertical-align: top; }
+td.c { text-align: center; white-space: nowrap; }
+th.nm, td.nm { text-align: left; }
+td.nt { font-size: 6.5pt; }
+tr.blank td { height: 14px; }
+.atk td.nm { width: 30%; }
+dl.profs { display: grid; grid-template-columns: auto 1fr; gap: 1px 6px; margin: 0; font-size: 7.5pt; }
+dl.profs dt { font-weight: bold; font-size: 6.5pt; text-transform: uppercase; padding-top: 1px; }
+dl.profs dd { margin: 0; border-bottom: 1px dotted #888; min-height: 11px; }
+.castmini .cast { font-size: 7.5pt; }
+.slotmini span { display: inline-block; margin-right: 8px; font-size: 7pt; white-space: nowrap; }
+ul.featlist { margin: 0; padding-left: 12px; columns: 2; column-gap: 14px; font-size: 7.5pt; }
+ul.featlist li { break-inside: avoid; }
+.uses { white-space: nowrap; font-size: 6.5pt; }
+.notes .nl { height: 15px; border-bottom: 1px solid #999; }
+
+/* ---------- features (page 2) ---------- */
+.twocol { columns: 2; column-gap: 0.25in; column-rule: 1px solid #bbb; }
+.feat { break-inside: avoid-column; margin-bottom: 5px; }
+.feat .fh { font-size: 8.5pt; }
+.feat .fh .act { font-style: italic; }
+.feat .uses { float: right; }
+.txt { font-size: 7.4pt; line-height: 1.28; }
+.txt p { margin: 0 0 3px; }
+.txt ul, .txt ol { margin: 0 0 3px; padding-left: 14px; }
+.txt table { font-size: 6.8pt; margin: 2px 0 4px; }
+.txt table td, .txt table th { border: 1px solid #999; padding: 1px 3px; }
+.txt h1, .txt h2, .txt h3, .txt h4, .txt h5 { font: bold 7.6pt Arial, sans-serif; background: none; color: #000; text-transform: none; letter-spacing: 0; border: 0; margin: 3px 0 1px; padding: 0; }
+
+/* ---------- equipment (page 3) ---------- */
+.cols2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+.eq td.nm.d1 { padding-left: 12px; }
+.eq td.nm.d2 { padding-left: 22px; }
+.coins { display: flex; gap: 4px; }
+.coins div { flex: 1; border: 1px solid #000; border-radius: 4px; text-align: center; padding: 2px 0; }
+.coins b { font-size: 10pt; }
+.attune .line { display: block; height: 14px; margin-bottom: 2px; }
+.pers { margin-bottom: 3px; }
+.pers label { text-align: left; }
+.pers .pv { min-height: 26px; border-bottom: 1px solid #000; font-size: 7.5pt; }
+.ap { display: inline-block; margin-right: 10px; }
+.story .txt { min-height: 1.2in; }
+
+/* ---------- spells (page 4–5) ---------- */
+.casters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.caster { display: flex; gap: 6px; align-items: stretch; }
+.caster .cn { font: bold 10pt Georgia, serif; align-self: center; }
+.cs { border: 1.3px solid #000; border-radius: 5px; padding: 2px 8px; text-align: center; min-width: 0.8in; }
+.cs b { font-size: 12pt; display: block; }
+.slots { border: 1.3px solid #000; border-radius: 5px; padding: 3px 6px; margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; }
+.slots h3 { width: 100%; }
+.slot { font-size: 7.5pt; white-space: nowrap; }
+.slot .sl { font-weight: bold; }
+table.spells { margin-bottom: 6px; break-inside: auto; }
+table.spells thead th { background: #000; color: #fff; }
+table.spells thead th.nm { font-size: 7pt; }
+table.spells td { font-size: 7pt; }
+table.spells td.pk, th.pk { width: 12px; text-align: center; }
+table.spells td.nm { width: 26%; }
+.tag { display: inline-block; border: 1px solid #000; border-radius: 2px; font-size: 5.5pt; padding: 0 2px; line-height: 1.2; }
+.spelltext .sp { break-inside: avoid-column; margin-bottom: 6px; }
+.sph { font-size: 8.5pt; border-bottom: 1px solid #000; }
+.spmeta { font-size: 6.6pt; margin: 1px 0 2px; }
+.spmeta span { margin-right: 6px; }
